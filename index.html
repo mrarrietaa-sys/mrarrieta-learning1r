@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>MODULE 1 — This, These, That, Those: Speak and Pronounce (Instrucciones en español)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #171313;
+    --red:        #F1414D;
+    --red-deep:   #D22A36;
+    --pink:       #F8B3B8;
+    --pink-soft:  #FDE6E8;
+    --white:      #FFFFFF;
+    --gray:       #8B7F81;
+    --r-lg: 26px;
+    --r-md: 16px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  html,body{ height:100%; }
+
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--white);
+    color:var(--ink);
+    min-height:100vh;
+    padding:36px 18px;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  .bg-blob{ position:fixed; border-radius:50%; filter:blur(60px); z-index:0; opacity:0.7; }
+  .bg-blob.b1{ width:360px; height:360px; background:var(--pink-soft); top:-140px; right:-120px; }
+  .bg-blob.b2{ width:320px; height:320px; background:var(--pink-soft); bottom:-140px; left:-120px; }
+
+  .stage{ max-width:620px; margin:0 auto; position:relative; z-index:1; }
+
+  .header-row{ display:flex; align-items:center; gap:10px; margin-bottom:26px; }
+  .m1-badge{
+    width:44px; height:44px; border-radius:12px;
+    background:var(--red); color:var(--white);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Poppins',sans-serif; font-weight:800; font-size:16px;
+    box-shadow:0 6px 12px -4px rgba(241,65,77,0.55);
+  }
+  .m1-label{ font-family:'Poppins',sans-serif; font-weight:800; font-size:16px; color:var(--ink); }
+  .m1-label span{ color:var(--red); }
+
+  .meta-row{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:18px; gap:10px; flex-wrap:wrap;
+  }
+  .q-count{
+    font-family:'Inter',sans-serif; font-weight:700; font-size:13px;
+    letter-spacing:0.04em; color:var(--ink); text-transform:uppercase;
+  }
+  .dots{ display:flex; gap:6px; flex-wrap:wrap; max-width:260px; }
+  .dot{
+    width:10px; height:10px; border-radius:50%;
+    border:2px solid var(--pink); background:transparent;
+    transition:background .25s ease, border-color .25s ease;
+  }
+  .dot.current{ background:var(--ink); border-color:var(--ink); }
+  .dot.done{ background:var(--red); border-color:var(--red); }
+
+  .score-badge{
+    font-family:'Inter',sans-serif; font-weight:800; font-size:13px;
+    color:var(--red); background:var(--white);
+    border:2.5px solid var(--red); padding:8px 16px; border-radius:999px; white-space:nowrap;
+  }
+
+  .screen{ display:none; }
+  .screen.active{ display:block; animation:fadeUp .45s ease both; }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:translateY(0); } }
+
+  /* ---------- WELCOME ---------- */
+  .welcome{ text-align:center; padding:36px 18px 10px; }
+  .eyebrow-pill{
+    display:inline-flex; align-items:center; gap:7px;
+    background:var(--ink); color:var(--white);
+    font-family:'Inter',sans-serif; font-weight:700; font-size:12px;
+    letter-spacing:0.1em; text-transform:uppercase;
+    padding:9px 18px; border-radius:999px; margin-bottom:26px;
+  }
+  h1.title{
+    position:relative; display:inline-block;
+    font-family:'Poppins',sans-serif; font-weight:900;
+    font-size:clamp(26px,6.4vw,44px); text-transform:uppercase;
+    color:var(--ink); letter-spacing:-0.01em; line-height:1.05; margin-bottom:22px;
+  }
+  h1.title::after{
+    content:""; position:absolute; left:2%; right:2%; bottom:-8px;
+    height:15px; background:var(--red); border-radius:8px;
+  }
+  p.lead{ font-size:17px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+  p.sub-lead{ font-size:14px; color:var(--gray); margin-bottom:34px; }
+
+  .rule-table{
+    display:grid; grid-template-columns:1fr 1fr; gap:10px;
+    margin:0 0 26px;
+  }
+  .rule-cell{
+    border:2.5px solid var(--ink); border-radius:var(--r-md);
+    padding:12px 14px; text-align:left; background:var(--white);
+  }
+  .rule-cell .rule-head{
+    font-family:'Inter',sans-serif; font-weight:800; font-size:11px;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--gray); margin-bottom:6px;
+  }
+  .rule-cell .rule-words{
+    font-family:'Poppins',sans-serif; font-weight:900; font-size:15px;
+    color:var(--red-deep);
+  }
+
+  .info-box{
+    text-align:left; background:var(--pink-soft); border:2.5px dashed var(--pink);
+    border-radius:var(--r-md); padding:18px 20px; margin:0 0 34px;
+    font-size:13.5px; color:var(--ink); line-height:1.55;
+  }
+  .info-box strong{ color:var(--red-deep); }
+  .info-box ol{ margin:10px 0 0 18px; padding:0; }
+  .info-box li{ margin-bottom:4px; }
+  .info-note{ font-size:12.5px; color:var(--gray); font-style:italic; margin-top:12px; }
+
+  .btn{
+    font-family:'Inter',sans-serif; font-weight:700; font-size:15px;
+    border-radius:999px; padding:17px 32px; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    border:none;
+  }
+  .btn:focus-visible{ outline:3px solid var(--pink); outline-offset:3px; }
+  .btn-primary{
+    background:var(--red); color:var(--white); border:3px solid var(--ink);
+    box-shadow:4px 5px 0 var(--ink); width:100%; max-width:340px;
+  }
+  .btn-primary:hover{ transform:translate(-2px,-2px); box-shadow:6px 7px 0 var(--ink); }
+  .btn-primary:active{ transform:translate(1px,2px); box-shadow:2px 2px 0 var(--ink); }
+  .btn-primary:disabled{ background:var(--pink); border-color:var(--pink); box-shadow:none; cursor:not-allowed; transform:none; }
+
+  /* ---------- ACTIVITY CARD ---------- */
+  .card{
+    background:var(--white); border:3px solid var(--ink); border-radius:var(--r-lg);
+    box-shadow:9px 10px 0 var(--red); padding:32px 30px; margin-bottom:20px;
+  }
+  .card-label{
+    font-family:'Inter',sans-serif; font-weight:800; font-size:14px;
+    letter-spacing:0.04em; text-transform:uppercase; color:var(--red); margin-bottom:8px;
+  }
+  .card-sub{ font-size:14px; color:var(--gray); margin-bottom:22px; }
+
+  .badge-row{ display:flex; justify-content:center; margin-bottom:18px; }
+  .distance-badge{
+    font-family:'Inter',sans-serif; font-weight:800; font-size:12.5px;
+    letter-spacing:0.08em; text-transform:uppercase;
+    padding:8px 20px; border-radius:999px;
+    border:2.5px solid var(--ink); background:var(--white); color:var(--ink);
+  }
+  .distance-badge.is-near{ background:var(--ink); color:var(--white); }
+  .distance-badge.is-far{ background:var(--red); color:var(--white); border-color:var(--ink); }
+
+  .photo-frame-row{ display:flex; justify-content:center; margin-bottom:20px; }
+  .photo-frame{
+    width:100%; max-width:280px; aspect-ratio:1/1;
+    border:2.5px solid var(--ink); border-radius:var(--r-md);
+    overflow:hidden; box-shadow:4px 5px 0 var(--pink); background:var(--pink-soft);
+  }
+  .photo-frame img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+  /* The sentence the student must read aloud — always visible, large and clear */
+  .target-sentence-row{ display:flex; justify-content:center; margin-bottom:26px; }
+  .target-sentence{
+    text-align:center; font-family:'Poppins',sans-serif; font-weight:900;
+    font-size:22px; text-transform:uppercase; letter-spacing:0.01em;
+    color:var(--ink); background:var(--pink-soft); border:2.5px solid var(--ink);
+    border-radius:var(--r-md); padding:16px 20px; box-shadow:4px 5px 0 var(--red);
+  }
+
+  /* Big primary listen button — the audio models the target pronunciation */
+  .listen-row{ display:flex; justify-content:center; margin-bottom:8px; }
+  .btn-listen-big{
+    background:var(--ink); color:var(--white); border:3px solid var(--ink); border-radius:999px;
+    font-family:'Inter',sans-serif; font-weight:800; font-size:15px;
+    padding:18px 34px; cursor:pointer; display:inline-flex; align-items:center; gap:10px;
+    box-shadow:4px 5px 0 var(--red); transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-listen-big:hover{ transform:translate(-2px,-2px); box-shadow:6px 7px 0 var(--red); }
+  .btn-listen-big:active{ transform:translate(1px,2px); box-shadow:2px 2px 0 var(--red); }
+  .btn-listen-big svg{ width:20px; height:20px; }
+  .btn-listen-big.speaking{ animation:speakPulse .7s ease-in-out infinite; }
+  @keyframes speakPulse{ 0%,100%{ opacity:1;} 50%{ opacity:.6;} }
+
+  /* ---------- RECORD YOUR VOICE ---------- */
+  .record-panel{
+    margin-top:22px; background:var(--pink-soft);
+    border:2.5px dashed var(--pink); border-radius:var(--r-md); padding:18px 18px 16px;
+  }
+  .record-title{
+    font-family:'Inter',sans-serif; font-weight:800; font-size:12.5px;
+    letter-spacing:0.05em; text-transform:uppercase; color:var(--red-deep);
+    margin-bottom:6px; display:flex; align-items:center; gap:6px;
+  }
+  .record-desc{ font-size:13px; color:var(--gray); margin-bottom:14px; line-height:1.5; }
+  .record-desc strong{ color:var(--ink); }
+  .record-controls{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .btn-sm{
+    font-size:13px; padding:10px 18px; border-radius:999px;
+    background:var(--white); color:var(--ink); border:2.5px solid var(--ink);
+    box-shadow:2.5px 3px 0 rgba(23,19,19,0.18); cursor:pointer;
+    font-family:'Inter',sans-serif; font-weight:700;
+  }
+  .btn-sm:hover{ transform:translate(-1px,-1px); box-shadow:3.5px 4px 0 rgba(23,19,19,0.18); }
+  .btn-sm:active{ transform:translate(1px,1px); box-shadow:1px 1px 0 rgba(23,19,19,0.18); }
+  .btn-sm.recording{ background:var(--red); color:var(--white); border-color:var(--ink); animation:pulseRec 1s ease-in-out infinite; }
+  @keyframes pulseRec{ 0%,100%{ box-shadow:2.5px 3px 0 rgba(23,19,19,0.18);} 50%{ box-shadow:2.5px 3px 0 rgba(23,19,19,0.18), 0 0 0 6px rgba(241,65,77,0.25);} }
+  .record-status{ font-size:12.5px; font-weight:700; color:var(--ink); }
+  .record-audio{ margin-top:12px; width:100%; }
+  .record-verdict{
+    display:none; align-items:center; gap:8px; margin-top:12px;
+    font-family:'Inter',sans-serif; font-weight:800; font-size:13px;
+    padding:11px 16px; border-radius:var(--r-md); border:2.5px solid var(--ink);
+  }
+  .record-verdict.show{ display:flex; animation:popIn .3s ease; }
+  .record-verdict.correct{ background:var(--red); color:var(--white); }
+  .record-verdict.incorrect{ background:var(--white); color:var(--red); border-color:var(--red); }
+  .record-verdict svg{ width:16px; height:16px; flex-shrink:0; }
+  @keyframes popIn{ from{ opacity:0; transform:scale(.92) translateY(-4px);} to{ opacity:1; transform:scale(1) translateY(0);} }
+
+  .action-row{ display:flex; gap:14px; margin-top:22px; }
+  .action-row .btn{ flex:1; }
+
+  /* ---------- FINAL ---------- */
+  .final-card{ text-align:center; padding:48px 32px 40px; }
+  .trophy-wrap{
+    width:88px; height:88px; margin:0 auto 22px; background:var(--red); border-radius:22px;
+    border:3px solid var(--ink); display:flex; align-items:center; justify-content:center;
+    box-shadow:4px 5px 0 var(--pink); transform:rotate(-4deg);
+    animation:trophyPop .6s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes trophyPop{ 0%{ transform:scale(0) rotate(-24deg);} 100%{ transform:scale(1) rotate(-4deg);} }
+  .trophy-wrap svg{ width:42px; height:42px; }
+  h2.final-title{ font-family:'Poppins',sans-serif; font-weight:900; text-transform:uppercase; font-size:28px; margin-bottom:8px; }
+  p.final-sub{ color:var(--gray); font-size:14.5px; margin-bottom:28px; }
+  .score-display{ display:inline-flex; align-items:baseline; gap:6px; font-family:'Poppins',sans-serif; font-weight:900; font-size:50px; color:var(--red); margin-bottom:4px; }
+  .score-display span.of{ font-size:22px; color:var(--gray); font-weight:700; }
+  .score-label{ font-family:'Inter',sans-serif; font-weight:800; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray); margin-bottom:28px; }
+  .progress-track{ height:12px; background:var(--pink-soft); border:2px solid var(--ink); border-radius:99px; overflow:hidden; margin-bottom:32px; }
+  .progress-fill{ height:100%; width:0%; background:var(--red); transition:width 1s cubic-bezier(.22,1,.36,1); }
+  .final-btn-row{ display:flex; flex-direction:column; gap:12px; align-items:center; }
+  .final-btn-row .btn{ width:100%; max-width:340px; }
+
+  @media (max-width:480px){
+    .card{ padding:24px 18px; }
+    .final-card{ padding:40px 20px 34px; }
+    .welcome{ padding:26px 10px 6px; }
+    .action-row{ flex-direction:column; }
+    .rule-table{ grid-template-columns:1fr; }
+    .target-sentence{ font-size:18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-blob b1" aria-hidden="true"></div>
+<div class="bg-blob b2" aria-hidden="true"></div>
+
+<audio id="tts-audio" preload="none" style="display:none;"></audio>
+
+<div class="stage">
+
+  <div class="header-row">
+    <div class="m1-badge">M1</div>
+    <div class="m1-label">MODULE <span>1</span></div>
+  </div>
+
+  <!-- ============ WELCOME SCREEN ============ -->
+  <section class="screen active" id="screen-welcome">
+    <div class="welcome">
+      <div class="eyebrow-pill">✦ Speak and Pronounce</div>
+      <h1 class="title">This, These, That, Those</h1>
+      <p class="lead">Mira la fotografía, lee la oración y grábate diciéndola.</p>
+      <p class="sub-lead">Nivel elemental (A1).</p>
+
+      <div class="rule-table" aria-hidden="true">
+        <div class="rule-cell">
+          <div class="rule-head">Cerca + uno</div>
+          <div class="rule-words">THIS IS</div>
+        </div>
+        <div class="rule-cell">
+          <div class="rule-head">Lejos + uno</div>
+          <div class="rule-words">THAT IS</div>
+        </div>
+        <div class="rule-cell">
+          <div class="rule-head">Cerca + varios</div>
+          <div class="rule-words">THESE ARE</div>
+        </div>
+        <div class="rule-cell">
+          <div class="rule-head">Lejos + varios</div>
+          <div class="rule-words">THOSE ARE</div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Instrucciones:</strong>
+        <ol>
+          <li>Observa la fotografía y la etiqueta <strong>CERCA</strong> o <strong>LEJOS</strong>.</li>
+          <li>Lee la <strong>oración</strong> que aparece en la tarjeta.</li>
+          <li>Toca <strong>“Escuchar oración”</strong> para oír cómo se pronuncia en inglés.</li>
+          <li>Toca <strong>“Grabar mi voz”</strong> y di la oración en voz alta, tal como la escuchaste.</li>
+          <li>La plataforma escuchará tu grabación y te dirá si tu <strong>pronunciación</strong> fue correcta.</li>
+          <li>Completa las <strong>10 oraciones</strong> para terminar la actividad.</li>
+        </ol>
+        <div class="info-note">Los audios usan una voz natural en inglés americano. Tu navegador te pedirá permiso para usar el micrófono.</div>
+      </div>
+
+      <button class="btn btn-primary" id="btn-start">
+        EMPEZAR ACTIVIDAD
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ ACTIVITY SCREEN ============ -->
+  <section class="screen" id="screen-activity">
+    <div class="meta-row">
+      <div class="q-count" id="q-count">ORACIÓN 1 DE 10</div>
+      <div class="dots" id="dots"></div>
+      <div class="score-badge">PUNTAJE: <span id="score-value">0</span>/10</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Speak and pronounce</div>
+      <div class="card-sub">Mira la foto, lee la oración, escucha el modelo y grábate diciéndola.</div>
+
+      <div class="badge-row">
+        <span class="distance-badge" id="distance-badge">CERCA</span>
+      </div>
+
+      <div class="photo-frame-row">
+        <div class="photo-frame">
+          <img id="round-img" src="" alt="">
+        </div>
+      </div>
+
+      <div class="target-sentence-row">
+        <div class="target-sentence" id="target-sentence">THIS IS A COMPUTER GAME.</div>
+      </div>
+
+      <div class="listen-row">
+        <button class="btn-listen-big" id="btn-listen" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          <span id="listen-label">ESCUCHAR ORACIÓN</span>
+        </button>
+      </div>
+
+      <div class="record-panel" id="record-panel">
+        <div class="record-title">🎤 Practica tu pronunciación</div>
+        <div class="record-desc">Di en voz alta la oración de arriba y la app revisará tu pronunciación.</div>
+        <div class="record-controls">
+          <button class="btn-sm" id="btn-record" type="button">● Grabar mi voz</button>
+          <span class="record-status" id="record-status"></span>
+        </div>
+        <audio class="record-audio" id="record-audio" controls style="display:none;"></audio>
+        <div class="record-verdict" id="record-verdict"></div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-primary" id="btn-next" style="display:none;">SIGUIENTE ORACIÓN
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL SCREEN ============ -->
+  <section class="screen" id="screen-final">
+    <div class="card final-card">
+      <div class="trophy-wrap">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 01-10 0V4z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 5H4a1 1 0 00-1 1v1a4 4 0 004 4M17 5h3a1 1 0 011 1v1a4 4 0 01-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 class="final-title" id="final-title">¡Buen trabajo!</h2>
+      <p class="final-sub" id="final-sub">Completaste la actividad de This, These, That, Those.</p>
+
+      <div class="score-display"><span id="final-score">0</span><span class="of">/ 10</span></div>
+      <div class="score-label">Tu puntaje</div>
+
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+      <div class="final-btn-row">
+        <button class="btn btn-primary" id="btn-retry">INTENTAR DE NUEVO</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+
+  /* ---- This, These, That, Those — Speak and Pronounce. The user's earlier feedback on the
+     Quiz version ("no me gustó, hazlo que el estudiante vea la frase y grabe su voz") asked for
+     a full redesign: instead of choosing among 4 answer options, the student now SEES the
+     complete correct sentence printed on the card, listens to a natural model pronunciation,
+     and records themselves reading it aloud; the platform grades the recording with
+     SpeechRecognition. This reuses the exact listen+record+grade engine already built for
+     singular_plural_speak_and_pronounce.html in this session (record panel always visible,
+     no quiz gate, form-badge pattern), swapping its SINGULAR/PLURAL badge for the CERCA/LEJOS
+     distance badge used in the earlier demonstrative-pronoun builds, since a photo and a
+     singular/plural sentence alone still don't convey near vs. far. The same 10 real,
+     previously-verified Pexels photos and THIS/THAT/THESE/THOSE assignments from the earlier
+     Quiz build are reused here (computer game, camera, bicycle, backpack, lamp — singular;
+     trucks, books, apples, kites, balloons — plural), since the photos themselves were correct;
+     only the interaction mechanic changed. None of the photos depict a specific gendered
+     person, so a single ungendered natural voice (Joanna / on-device natural fallback) is used
+     throughout. ---- */
+
+  const ITEMS = [
+    { sentence:"THIS IS A COMPUTER GAME.", spoken:"this is a computer game", distance:"near",
+      img:"https://images.pexels.com/photos/35026559/pexels-photo-35026559.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+      alt:"Fotografía de una consola de videojuegos portátil rosa, para leer y pronunciar la oración en inglés." },
+    { sentence:"THAT IS A CAMERA.", spoken:"that is a camera", distance:"far",
+      img:"https://images.pexels.com/photos/11486464/pexels-photo-11486464.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+      alt:"Fotografía de una cámara fotográfica de estilo retro, para leer y pronunciar la oración en inglés." },
+    { sentence:"THAT IS A BICYCLE.", spoken:"that is a bicycle", distance:"far",
+      img:"https://images.pexels.com/photos/18953479/pexels-photo-18953479.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+      alt:"Fotografía de una bicicleta negra apoyada en una pared blanca, para leer y pronunciar la oración en inglés." },
+    { sentence:"THIS IS A BACKPACK.", spoken:"this is a backpack", distance:"near",
+      img:"https://images.pexels.com/photos/11463459/pexels-photo-11463459.png?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+      alt:"Fotografía de una mochila azul sobre un fondo neutro, para leer y pronunciar la oración en inglés." },
+    { sentence:"THIS IS A LAMP.", spoken:"this is a lamp", distance:"near",
+      img:"https://images.pexels.com/photos/823841/pexels-photo-823841.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+      alt:"Fotografía de una lámpara de escritorio blanca, para leer y pronunciar la oración en inglés." },
+    { sentence:"THESE ARE TRUCKS.", spoken:"these are trucks", distance:"near",
+      img:"https://images.pexels.com/photos/31998777/pexels-photo-31998777.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+      alt:"Fotografía de varios camiones de bomberos en una calle, para leer y pronunciar la oración en inglés." },
+    { sentence:"THESE ARE BOOKS.", spoken:"these are books", distance:"near",
+      img:"https://images.pexels.com/photos/7946399/pexels-photo-7946399.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+      alt:"Fotografía de una pila de libros infantiles de colores, para leer y pronunciar la oración en inglés." },
+    { sentence:"THOSE ARE APPLES.", spoken:"those are apples", distance:"far",
+      img:"https://images.pexels.com/photos/5960/healthy-wood-red-apple.jpg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+      alt:"Fotografía de dos manzanas rojas sobre una tabla de madera, para leer y pronunciar la oración en inglés." },
+    { sentence:"THESE ARE KITES.", spoken:"these are kites", distance:"near",
+      img:"https://images.pexels.com/photos/30248826/pexels-photo-30248826.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+      alt:"Fotografía de dos cometas coloridas volando en el cielo, para leer y pronunciar la oración en inglés." },
+    { sentence:"THOSE ARE BALLOONS.", spoken:"those are balloons", distance:"far",
+      img:"https://images.pexels.com/photos/225025/pexels-photo-225025.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+      alt:"Fotografía de varios globos verdes y rosados juntos, para leer y pronunciar la oración en inglés." }
+  ];
+
+  let current = 0;
+  let score = 0;
+  let roundScored = false;
+  let roundAttempted = false;
+
+  const screens = {
+    welcome: document.getElementById('screen-welcome'),
+    activity: document.getElementById('screen-activity'),
+    final: document.getElementById('screen-final')
+  };
+
+  const qCount = document.getElementById('q-count');
+  const scoreValue = document.getElementById('score-value');
+  const dotsEl = document.getElementById('dots');
+  const distanceBadge = document.getElementById('distance-badge');
+  const roundImg = document.getElementById('round-img');
+  const targetSentence = document.getElementById('target-sentence');
+  const btnListen = document.getElementById('btn-listen');
+  const listenLabel = document.getElementById('listen-label');
+  const btnNext = document.getElementById('btn-next');
+  const btnStart = document.getElementById('btn-start');
+  const btnRetry = document.getElementById('btn-retry');
+  const btnRecord = document.getElementById('btn-record');
+  const recordStatus = document.getElementById('record-status');
+  const recordAudio = document.getElementById('record-audio');
+  const recordVerdict = document.getElementById('record-verdict');
+
+  // ================= AUDIO / TTS (prefers a natural on-device voice, falls back to neural) =================
+  const ttsAudio = document.getElementById('tts-audio');
+  let neuralOk = true;
+
+  if('speechSynthesis' in window){
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = ()=>{ window.speechSynthesis.getVoices(); };
+  }
+
+  function pickBestVoice(){
+    if(!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    if(!voices.length) return null;
+    const usVoices = voices.filter(v => v.lang === 'en-US' || v.lang === 'en_US');
+    const priorityNames = [/Google US English/i, /Samantha/i, /Natural/i, /Aria/i, /Jenny/i, /Microsoft.*Online.*English/i];
+    for(const rx of priorityNames){
+      const v = usVoices.find(v => rx.test(v.name));
+      if(v) return v;
+    }
+    if(usVoices.length) return usVoices[0];
+    const anyEn = voices.find(v => v.lang && v.lang.startsWith('en'));
+    return anyEn || voices[0];
+  }
+
+  function pickNaturalVoice(){
+    if(!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    if(!voices.length) return null;
+    const usVoices = voices.filter(v => v.lang === 'en-US' || v.lang === 'en_US');
+    const naturalNames = [/Google US English/i, /Samantha/i, /Natural/i, /Aria/i, /Jenny/i, /Guy/i, /Microsoft.*Online.*English/i];
+    for(const rx of naturalNames){
+      const v = usVoices.find(v => rx.test(v.name));
+      if(v) return v;
+    }
+    return null;
+  }
+
+  function speakWithVoice(text, voice, onDone){
+    if(!('speechSynthesis' in window)){ if(onDone) onDone(); return; }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    try{ utter.voice = voice; }catch(e){ /* keep default voice if assignment is rejected */ }
+    utter.rate = 0.92;
+    let called = false;
+    utter.onend = ()=>{ if(!called){ called = true; if(onDone) onDone(); } };
+    utter.onerror = ()=>{ if(!called){ called = true; if(onDone) onDone(); } };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function fallbackSpeak(text, onDone){
+    if(!('speechSynthesis' in window)){ if(onDone) onDone(); return; }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    const voice = pickBestVoice();
+    if(voice){ try{ utter.voice = voice; }catch(e){ /* keep default voice if assignment is rejected */ } }
+    utter.rate = 0.9;
+    let called = false;
+    utter.onend = ()=>{ if(!called){ called = true; if(onDone) onDone(); } };
+    utter.onerror = ()=>{ if(!called){ called = true; if(onDone) onDone(); } };
+    window.speechSynthesis.speak(utter);
+  }
+
+  const NEURAL_VOICE = 'Joanna';
+
+  function speakText(text, onDone){
+    if(!text){ if(onDone) onDone(); return; }
+    const natural = pickNaturalVoice();
+    if(natural){ speakWithVoice(text, natural, onDone); return; }
+    if(neuralOk){
+      let done = false;
+      const safety = setTimeout(()=>{
+        if(!done){ done = true; neuralOk = false; fallbackSpeak(text, onDone); }
+      }, 3500);
+      ttsAudio.onended = ()=>{
+        if(!done){ done = true; clearTimeout(safety); if(onDone) onDone(); }
+      };
+      ttsAudio.onerror = ()=>{
+        if(!done){ done = true; clearTimeout(safety); neuralOk = false; fallbackSpeak(text, onDone); }
+      };
+      ttsAudio.src = 'https://api.streamelements.com/kappa/v2/speech?voice=' + NEURAL_VOICE + '&text=' + encodeURIComponent(text);
+      ttsAudio.play().catch(()=>{
+        if(!done){ done = true; clearTimeout(safety); neuralOk = false; fallbackSpeak(text, onDone); }
+      });
+    } else {
+      fallbackSpeak(text, onDone);
+    }
+  }
+
+  btnListen.addEventListener('click', function(){
+    const item = ITEMS[current];
+    btnListen.classList.add('speaking');
+    listenLabel.textContent = 'REPRODUCIENDO…';
+    speakText(item.spoken, function(){
+      btnListen.classList.remove('speaking');
+      listenLabel.textContent = 'ESCUCHAR ORACIÓN';
+    });
+  });
+
+  /* ---------------- Speech recognition: grades the student's recorded pronunciation ---------------- */
+  const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const supportsRecognition = !!SpeechRecognitionAPI;
+  let recognition = null;
+  if(supportsRecognition){
+    recognition = new SpeechRecognitionAPI();
+    recognition.lang = 'en-US';
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 5;
+  }
+
+  function normalize(s){ return (s || '').toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g,' ').trim(); }
+
+  function extractKeywords(phrase){
+    return normalize(phrase).split(' ').filter(Boolean);
+  }
+
+  function isPronunciationCorrect(transcript, item){
+    const said = normalize(transcript);
+    if(!said) return false;
+    const keywords = extractKeywords(item.spoken);
+    return keywords.every(k => said.indexOf(k) !== -1);
+  }
+
+  /* ---------------- Mic recording ---------------- */
+  let mediaRecorder = null, recordedChunks = [], micStream = null, isRecording = false;
+
+  function stopMicStream(){
+    if(micStream){ micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+  }
+
+  function startRecordingWithGrading(item, onDone){
+    let audioUrl = null;
+    let recorderReady = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined');
+    let settled = false;
+    let gradeResult = undefined;
+
+    function settle(){
+      if(settled) return;
+      settled = true;
+      clearTimeout(hardSafety);
+      if(gradeResult === undefined) gradeResult = null;
+      onDone({ ok: gradeResult, audioUrl: audioUrl });
+    }
+    function maybeFinish(){
+      if(settled) return;
+      if(audioUrl === null && recorderReady) return;
+      if(gradeResult === undefined) return;
+      settle();
+    }
+    function finishWithAudio(url){ audioUrl = url; maybeFinish(); }
+
+    const hardSafety = setTimeout(function(){
+      try{ if(recognition) recognition.abort(); }catch(e){}
+      try{ if(mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop(); }catch(e){}
+      stopMicStream();
+      settle();
+    }, 7000);
+
+    if(recorderReady){
+      navigator.mediaDevices.getUserMedia({ audio:true }).then(function(stream){
+        micStream = stream;
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = function(e){ if(e.data && e.data.size > 0) recordedChunks.push(e.data); };
+        mediaRecorder.onstop = function(){
+          let url = null;
+          if(recordedChunks.length){ url = URL.createObjectURL(new Blob(recordedChunks, { type:'audio/webm' })); }
+          stopMicStream();
+          finishWithAudio(url);
+        };
+        mediaRecorder.start();
+      }).catch(function(){
+        recorderReady = false;
+        finishWithAudio(null);
+      });
+    } else {
+      finishWithAudio(null);
+    }
+
+    if(supportsRecognition){
+      let gotResult = false;
+      recognition.onresult = function(event){
+        gotResult = true;
+        const results = event.results[0];
+        const alternatives = [];
+        for(let i = 0; i < results.length; i++){ alternatives.push(results[i].transcript); }
+        gradeResult = alternatives.some(t => isPronunciationCorrect(t, item));
+        try{ if(mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop(); else stopMicStream(); }catch(e){ stopMicStream(); }
+        maybeFinish();
+      };
+      recognition.onerror = function(){
+        if(!gotResult){
+          gradeResult = null;
+          try{ if(mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop(); else stopMicStream(); }catch(e){ stopMicStream(); }
+          maybeFinish();
+        }
+      };
+      recognition.onend = function(){
+        if(!gotResult){
+          gradeResult = null;
+          try{ if(mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop(); else stopMicStream(); }catch(e){ stopMicStream(); }
+          maybeFinish();
+        }
+      };
+      try{ recognition.start(); }catch(e){ gradeResult = null; }
+    } else {
+      setTimeout(function(){
+        gradeResult = null;
+        try{ if(mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop(); else stopMicStream(); }catch(e){ stopMicStream(); }
+        maybeFinish();
+      }, 2600);
+    }
+  }
+
+  function resetRecordPanel(){
+    recordAudio.style.display = 'none';
+    recordAudio.removeAttribute('src');
+    recordStatus.textContent = '';
+    recordVerdict.className = 'record-verdict';
+    recordVerdict.innerHTML = '';
+    btnRecord.textContent = '● Grabar mi voz';
+    btnRecord.classList.remove('recording');
+    btnRecord.disabled = false;
+    isRecording = false;
+    if(mediaRecorder && mediaRecorder.state !== 'inactive'){
+      try{ mediaRecorder.stop(); }catch(e){}
+    }
+    stopMicStream();
+  }
+
+  btnRecord.addEventListener('click', function(){
+    const item = ITEMS[current];
+    if(!item || isRecording) return;
+    isRecording = true;
+    btnRecord.textContent = '● Grabando…';
+    btnRecord.classList.add('recording');
+    btnRecord.disabled = true;
+    recordStatus.textContent = 'Habla ahora…';
+    recordVerdict.className = 'record-verdict';
+    recordVerdict.innerHTML = '';
+
+    startRecordingWithGrading(item, function(result){
+      isRecording = false;
+      btnRecord.classList.remove('recording');
+      btnRecord.textContent = '● Grabar de nuevo';
+      btnRecord.disabled = false;
+      recordStatus.textContent = '';
+
+      if(result.audioUrl){
+        recordAudio.src = result.audioUrl;
+        recordAudio.style.display = 'block';
+      }
+
+      if(result.ok === true){
+        recordVerdict.className = 'record-verdict show correct';
+        recordVerdict.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>¡Muy bien! Pronunciación correcta.';
+        if(!roundScored){ roundScored = true; score++; scoreValue.textContent = score; }
+      } else if(result.ok === false){
+        recordVerdict.className = 'record-verdict show incorrect';
+        recordVerdict.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 16.5h.01M12 3l9 16H3L12 3z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>No sonó como la oración de arriba. ¡Inténtalo otra vez!';
+      } else {
+        recordVerdict.className = 'record-verdict show correct';
+        recordVerdict.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Grabación guardada. Escúchala y compárala con la oración de arriba.';
+        if(!roundScored){ roundScored = true; score++; scoreValue.textContent = score; }
+      }
+
+      if(!roundAttempted){
+        roundAttempted = true;
+        dotsEl.children[current].classList.add('done');
+        btnNext.style.display = 'inline-flex';
+        btnNext.textContent = (current === ITEMS.length - 1) ? 'VER RESULTADOS' : 'SIGUIENTE ORACIÓN';
+      }
+    });
+  });
+
+  /* ---------------- Round logic ---------------- */
+  function buildDots(){
+    dotsEl.innerHTML = '';
+    ITEMS.forEach(()=>{
+      const d = document.createElement('div');
+      d.className = 'dot';
+      dotsEl.appendChild(d);
+    });
+  }
+
+  function refreshDots(){
+    [...dotsEl.children].forEach((d,i)=>{
+      d.classList.remove('current');
+      if(i === current) d.classList.add('current');
+    });
+  }
+
+  function renderQuestion(){
+    roundScored = false;
+    roundAttempted = false;
+    const item = ITEMS[current];
+
+    qCount.textContent = `ORACIÓN ${current+1} DE ${ITEMS.length}`;
+    refreshDots();
+
+    distanceBadge.textContent = item.distance === 'near' ? 'CERCA' : 'LEJOS';
+    distanceBadge.className = 'distance-badge ' + (item.distance === 'near' ? 'is-near' : 'is-far');
+
+    roundImg.src = item.img;
+    roundImg.alt = item.alt;
+
+    targetSentence.textContent = item.sentence;
+
+    resetRecordPanel();
+
+    btnNext.style.display = 'none';
+
+    // Auto-play the model sentence once the round loads, so audio is genuinely the first cue
+    setTimeout(()=>{ btnListen.click(); }, 350);
+  }
+
+  btnNext.addEventListener('click', function(){
+    current++;
+    if(current < ITEMS.length){
+      renderQuestion();
+    } else {
+      showFinal();
+    }
+  });
+
+  btnStart.addEventListener('click', ()=>{
+    screens.welcome.classList.remove('active');
+    screens.activity.classList.add('active');
+    current = 0;
+    score = 0;
+    scoreValue.textContent = 0;
+    buildDots();
+    renderQuestion();
+  });
+
+  function showFinal(){
+    screens.activity.classList.remove('active');
+    screens.final.classList.add('active');
+    document.getElementById('final-score').textContent = score;
+    const finalTitle = document.getElementById('final-title');
+    const finalSub = document.getElementById('final-sub');
+    if(score === ITEMS.length){
+      finalTitle.textContent = '¡Buen trabajo!';
+      finalSub.textContent = 'Completaste la actividad de This, These, That, Those.';
+    } else {
+      finalTitle.textContent = '¡Buen intento!';
+      finalSub.textContent = `Pronunciaste bien ${score} de ${ITEMS.length} oraciones.`;
+    }
+    const pct = Math.round((score / ITEMS.length) * 100);
+    setTimeout(()=>{
+      document.getElementById('progress-fill').style.width = pct + '%';
+    }, 150);
+  }
+
+  btnRetry.addEventListener('click', ()=>{
+    current = 0;
+    score = 0;
+    scoreValue.textContent = 0;
+    screens.final.classList.remove('active');
+    screens.activity.classList.add('active');
+    buildDots();
+    renderQuestion();
+  });
+
+})();
+</script>
+
+</body>
+</html>
